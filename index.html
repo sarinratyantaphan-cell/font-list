@@ -1,0 +1,60 @@
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <title>Font List</title>
+  <style>
+    body { font-family: sans-serif; padding: 16px; max-width: 800px; margin: auto; }
+    input { width: 100%; padding: 8px; margin-bottom: 12px; box-sizing: border-box; }
+    ul { list-style: none; padding: 0; }
+    li { padding: 6px 8px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; }
+    code { color: #555; font-size: 0.9em; }
+  </style>
+
+  <script>
+    // วาง JSON เต็มจากโค้ดเดิมของคุณตรงนี้ (ปิดปีกกาและเครื่องหมายคำพูดให้ครบ)
+    window["__codeletBootstrap__"] = {
+      "A": "A",
+      "B": "20261223-02-260ceea",
+      "C": {
+        "ABeeZee": "YADK31-VBBc,1",
+        "Anuphan": "YAHO2IhZ4E0,0",
+        "Bai Jamjuree": "YAFdJjI5olU,0",
+        "Kanit": "YAHO2TvSf7E,0",
+        "Prompt": "YAFdJmA6sOY,0",
+        "Sarabun": "YAFdJssSnME,0"
+      }
+    };
+  </script>
+</head>
+<body>
+  <h2>รายการฟอนต์ (__codeletBootstrap__)</h2>
+  <p id="meta"></p>
+  <input type="text" id="search" placeholder="ค้นหาชื่อฟอนต์..." oninput="renderFonts()">
+  <ul id="fontList"></ul>
+
+  <script>
+    const bootstrap = window["__codeletBootstrap__"];
+    const fonts = bootstrap.C || {};
+
+    document.getElementById("meta").textContent =
+      `Build: ${bootstrap.B} | จำนวนฟอนต์ทั้งหมด: ${Object.keys(fonts).length}`;
+
+    function renderFonts() {
+      const keyword = document.getElementById("search").value.toLowerCase();
+      const listEl = document.getElementById("fontList");
+      listEl.innerHTML = "";
+
+      Object.entries(fonts)
+        .filter(([name]) => name.toLowerCase().includes(keyword))
+        .forEach(([name, code]) => {
+          const li = document.createElement("li");
+          li.innerHTML = `<span>${name}</span><code>${code}</code>`;
+          listEl.appendChild(li);
+        });
+    }
+
+    // แสดงรายการตอนโหลดหน้า
+    renderFonts();
+  </script>
+</body>
+</html>
